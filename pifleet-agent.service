@@ -1,0 +1,16 @@
+[Unit]
+Description=PiFleet agent - reports this host to a PiFleet server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Set the server URL and the token shown by PiFleet when you added this agent.
+Environment=PIFLEET_SERVER=http://192.168.1.5:8080
+Environment=PIFLEET_TOKEN=replace-with-the-agent-token
+ExecStart=/usr/bin/python3 /opt/pifleet/pifleet-agent.py --server ${PIFLEET_SERVER} --token ${PIFLEET_TOKEN}
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

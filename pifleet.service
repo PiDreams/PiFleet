@@ -1,0 +1,15 @@
+[Unit]
+Description=PiFleet - Raspberry Pi & Linux server dashboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/pifleet
+ExecStart=/usr/bin/python3 /home/pi/pifleet/pifleet.py --config /home/pi/pifleet/pifleet.json
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
