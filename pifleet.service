@@ -6,8 +6,9 @@ Wants=network-online.target
 [Service]
 Type=simple
 User=pi
-WorkingDirectory=/home/pi/pifleet
-ExecStart=/usr/bin/python3 /home/pi/pifleet/pifleet.py --config /home/pi/pifleet/pifleet.json
+# git clone https://github.com/PiDreams/PiFleet creates /home/pi/PiFleet.
+WorkingDirectory=/home/pi/PiFleet
+ExecStart=/usr/bin/python3 /home/pi/PiFleet/pifleet.py --config /home/pi/PiFleet/pifleet.json
 Restart=on-failure
 RestartSec=5
 

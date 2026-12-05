@@ -39,8 +39,9 @@ sudo cp pifleet.service /etc/systemd/system/
 sudo systemctl enable --now pifleet
 ```
 
-Both units assume the checkout lives at `/home/pi/pifleet`; change `WorkingDirectory` and
-`ExecStart` if yours doesn't. The reboot and shutdown buttons need passwordless sudo for
+`pifleet.service` expects the clone at `/home/pi/PiFleet`, and `pifleet-agent.service`
+expects the agent at `/opt/pifleet`; change `WorkingDirectory` and `ExecStart` if yours
+live elsewhere. The reboot and shutdown buttons need passwordless sudo for
 exactly two commands, `/usr/bin/systemctl reboot` and `/usr/bin/systemctl poweroff`.
 
 Full documentation: SSH keys, the sudoers rule, agents and the API are on
